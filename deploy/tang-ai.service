@@ -1,0 +1,34 @@
+# =====================================================================
+# 《乐天筑迹》AI 代理服务 —— systemd 单元模板（监听 127.0.0.1:8787）
+# 用法：复制为 /etc/systemd/system/tang-ai.service 后：
+#   sudo useradd -r -s /usr/sbin/nologin tang
+#   sudo mkdir -p /opt/tang && sudo chown -R tang:tang /opt/tang
+#   sudo systemctl daemon-reload && sudo systemctl enable --now tang-ai
+# =====================================================================
+
+[Unit]
+Description=Tang AI Proxy (Leta Journey) - local AI backend for /api/ai/chat
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tang
+WorkingDirectory=/opt/tang
+# 生产环境单独安装依赖后运行（server 仅依赖 dotenv）：
+#   npm install --omit=dev
+# 若用 nvm/n 安装的 Node，ExecStart 路径改为绝对路径，例如
+#   /home/tang/.nvm/versions/node/v22.x.x/bin/node server/index.mjs
+ExecStart=/usr/bin/node server/index.mjs
+Restart=always
+RestartSec=3
+# 密钥文件只允许所属用户读取
+UMask=0077
+# 安全加固（可选）
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/tang/
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

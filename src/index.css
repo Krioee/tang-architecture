@@ -1,0 +1,151 @@
+@font-face {
+  font-family: 'HYShangWeiShouShu';
+  src: url('/fonts/HYShangWeiShouShu.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 43 52% 94%;
+    --foreground: 0 0% 10%;
+
+    --card: 43 52% 94%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 43 52% 94%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 359 58% 39%;
+    --primary-foreground: 43 52% 94%;
+
+    --secondary: 25 75% 31%;
+    --secondary-foreground: 43 52% 94%;
+
+    --muted: 40 30% 88%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 200 35% 44%;
+    --accent-foreground: 43 52% 94%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 25 40% 75%;
+    --input: 25 40% 75%;
+    --ring: 359 58% 39%;
+
+    --radius: 0.5rem;
+
+    --tang-red: 359 58% 39%;
+    --tang-black: 0 0% 10%;
+    --tang-white: 43 52% 94%;
+    --tang-ochre: 25 75% 31%;
+    --tang-blue: 200 35% 44%;
+    --tang-green: 134 22% 42%;
+    --tang-light-blue: 181 38% 76%;
+
+    --sidebar-background: 43 52% 94%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 359 58% 39%;
+    --sidebar-primary-foreground: 43 52% 94%;
+    --sidebar-accent: 40 30% 88%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 25 40% 75%;
+    --sidebar-ring: 359 58% 39%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+  }
+
+  /* ⭐ 全局自定义滚动条样式 - 唐代主题（DRY原则） */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(232, 213, 183, 0.2);
+    /* #E8D5B7 with 20% opacity */
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(146, 55, 33, 0.4);
+    /* tang-ochre with 40% opacity */
+    border-radius: 3px;
+    transition: background 0.2s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(146, 55, 33, 0.6);
+    /* tang-ochre with 60% opacity */
+  }
+
+  /* Firefox 全局滚动条样式 */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(146, 55, 33, 0.4) rgba(232, 213, 183, 0.2);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .hero-title-art {
+    font-family: 'HYShangWeiShouShu', 'Ma Shan Zheng', 'Noto Serif SC', KaiTi, serif;
+    color: transparent;
+    background:
+      linear-gradient(120deg, #7f1718 0%, #b83a32 38%, #d8a339 52%, #8b1f20 78%, #5f1114 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-stroke: 0.8px rgba(95, 17, 20, 0.45);
+    text-shadow:
+      0 2px 0 rgba(248, 244, 233, 0.75),
+      0 10px 24px rgba(80, 20, 16, 0.18),
+      0 0 18px rgba(212, 175, 55, 0.18);
+  }
+
+  @keyframes home-scroll-cue {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  .home-scroll-cue {
+    animation: home-scroll-cue 1.6s ease-in-out infinite;
+  }
+
+  .home-scroll-cue:hover {
+    animation-play-state: paused;
+    transform: translateY(-2px) scale(1.1);
+  }
+}
